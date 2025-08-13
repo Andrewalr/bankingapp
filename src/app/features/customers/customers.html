@@ -1,0 +1,65 @@
+<div class="d-flex align-items-center mb-3">
+    <h3 class="me-auto">Customers</h3>
+    <a routerLink="/customers/new" class="btn btn-primary">Add Customer</a>
+</div>
+
+<div class="table-responsive shadow-sm">
+    <table class="table table-hover align-middle mb-0 bg-white">
+        <thead class="table-light">
+            <tr>
+                <th style="width:120px">Id</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th style="width:200px" class="text-end">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody *ngIf="customers$ | async as customers; else skeleton">
+            <tr *ngFor="let c of customers">
+                <td>{{ c.id }}</td>
+                <td>{{ c.name }}</td>
+                <td>
+                    <div>{{ c.address?.streetNumber }}</div>
+                    <div class="small text-muted">
+                        {{ c.address?.city }}, {{ c.address?.province }} {{ c.address?.postalCode }}
+                    </div>
+                </td>
+                <td class="text-end">
+                    <ng-container *ngIf="c.id != null; else disabledBtns">
+                        <a class="btn btn-sm btn-outline-primary me-2" [routerLink]="['/customers', c.id, 'edit']">
+                            Update
+                        </a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" (click)="onDelete(c)">
+                            Delete
+                        </button>
+                    </ng-container>
+
+                    <ng-template #disabledBtns>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-secondary" disabled>Update</button>
+                            <button class="btn btn-sm btn-outline-secondary" disabled>Delete</button>
+                        </div>
+                    </ng-template>
+                </td>
+            </tr>
+
+            <tr *ngIf="customers.length === 0">
+                <td colspan="4" class="text-center text-muted py-4">No customers found</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <ng-template #skeleton>
+        <table class="table mb-0">
+            <tbody>
+                <tr *ngFor="let _ of placeholderRows">
+                    <td colspan="4">
+                        <div class="placeholder-glow">
+                            <span class="placeholder col-12"></span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </ng-template>
+</div>

@@ -1,0 +1,85 @@
+<div class="container">
+    <h3 class="mb-3">Add Customer</h3>
+
+    <form class="card shadow-sm p-3" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="row g-3">
+            <!-- Name -->
+            <div class="col-md-6">
+                <label for="name" class="form-label">Full Name</label>
+                <input id="name" type="text" class="form-control" [class.is-invalid]="submitted && f.name.invalid"
+                    formControlName="name" placeholder="e.g., Jane">
+                <div class="invalid-feedback" *ngIf="submitted && f.name.errors?.['required']">Name is required.</div>
+                <div class="invalid-feedback" *ngIf="submitted && f.name.errors?.['minlength']">Min 2 characters.</div>
+            </div>
+
+            <!-- Customer Type -->
+            <div class="col-md-6">
+                <label for="ctype" class="form-label">Customer Type</label>
+                <select id="ctype" class="form-select" [class.is-invalid]="submitted && f.customerType.invalid"
+                    formControlName="customerType">
+                    <option *ngFor="let t of customerTypes" [value]="t">{{ t }}</option>
+                </select>
+                <div class="invalid-feedback" *ngIf="submitted && f.customerType.errors?.['required']">
+                    Customer type is required.
+                </div>
+            </div>
+
+            <!-- Address -->
+            <div class="col-12">
+                <h5 class="mt-3 mb-1">Address</h5>
+            </div>
+
+            <div class="col-md-4" formGroupName="address">
+                <label for="streetNumber" class="form-label">Street Number</label>
+                <input id="streetNumber" type="text" class="form-control"
+                    [class.is-invalid]="submitted && a.streetNumber.invalid" formControlName="streetNumber"
+                    placeholder="e.g., 45 Queen St">
+                <div class="invalid-feedback" *ngIf="submitted && a.streetNumber.errors?.['required']">
+                    Street number is required.
+                </div>
+            </div>
+
+            <div class="col-md-4" formGroupName="address">
+                <label for="postalCode" class="form-label">Postal Code</label>
+                <input id="postalCode" type="text" class="form-control"
+                    [class.is-invalid]="submitted && a.postalCode.invalid" formControlName="postalCode"
+                    placeholder="e.g., M4K 2S3">
+                <div class="invalid-feedback" *ngIf="submitted && a.postalCode.errors?.['required']">
+                    Postal code is required.
+                </div>
+                <div class="invalid-feedback" *ngIf="submitted && a.postalCode.errors?.['pattern']">
+                    Use Canadian format (A1A 1A1).
+                </div>
+            </div>
+
+            <div class="col-md-4" formGroupName="address">
+                <label for="city" class="form-label">City</label>
+                <input id="city" type="text" class="form-control" [class.is-invalid]="submitted && a.city.invalid"
+                    formControlName="city" placeholder="e.g., Montreal">
+                <div class="invalid-feedback" *ngIf="submitted && a.city.errors?.['required']">
+                    City is required.
+                </div>
+            </div>
+
+            <div class="col-md-4" formGroupName="address">
+                <label for="province" class="form-label">Province</label>
+                <select id="province" class="form-select" [class.is-invalid]="submitted && a.province.invalid"
+                    formControlName="province">
+                    <option value="" disabled>Select province</option>
+                    <option *ngFor="let p of provinces" [value]="p">{{ p }}</option>
+                </select>
+                <div class="invalid-feedback" *ngIf="submitted && a.province.errors?.['required']">
+                    Province is required.
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex">
+            <button type="submit" class="btn btn-primary me-2" [disabled]="saving()">Save</button>
+            <a routerLink="/customers" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+
+    <!-- ensures result$ is subscribed when saving in reactive style -->
+    <ng-container *ngIf="result$ | async as _"></ng-container>
+</div>

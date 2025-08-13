@@ -1,0 +1,40 @@
+<div class="d-flex align-items-center mb-3">
+    <h3 class="me-auto">Accounts</h3>
+</div>
+
+<div class="table-responsive shadow-sm">
+    <table class="table table-hover align-middle mb-0 bg-white">
+        <thead class="table-light">
+            <tr>
+                <th style="width:120px">Account Id</th>
+                <th style="width:140px">Customer Id</th>
+                <th>Balance</th>
+                <th style="width:140px">Interest Rate</th>
+                <th style="width:160px">Type</th>
+            </tr>
+        </thead>
+
+        <tbody *ngIf="accounts$ | async as accounts; else loadingTpl">
+            <tr *ngFor="let a of accounts; trackBy: trackById">
+                <td>{{ a.id ?? '—' }}</td>
+                <td>{{ a.customerId ?? '—' }}</td>
+                <td>{{ a.balance | currency:'CAD':'symbol':'1.2-2' }}</td>
+                <td>
+                    <ng-container *ngIf="a.interestRate != null; else noRate">
+                        {{ a.interestRate | number:'1.0-2' }}%
+                    </ng-container>
+                    <ng-template #noRate>—</ng-template>
+                </td>
+                <td>{{ a.type || '—' }}</td>
+            </tr>
+            <tr *ngIf="accounts.length === 0">
+                <td colspan="5" class="text-center text-muted py-4">No accounts found</td>
+            </tr>
+        </tbody>
+
+    </table>
+
+    <ng-template #loadingTpl>
+        <div class="p-4 text-muted">Loading accounts…</div>
+    </ng-template>
+</div>
